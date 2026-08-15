@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Which cases to run"
+        type: choice
+        options: [quick, full]
+        default: quick
+
+jobs:
+  quick:
+    # Every push/PR: light forest-layout cases, < 1 min.
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'quick'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain (gfortran, HDF5)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran libhdf5-dev hdf5-tools
+          h5fc -show || true
+      - name: validate (quick)
+        run: ./tests/validate.sh --quick
+
+  full:
+    # Manual dispatch with mode=full: adds the heavy intersection case.
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain (gfortran, HDF5)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran libhdf5-dev hdf5-tools
+          h5fc -show || true
+      - name: validate (full)
+        run: ./tests/validate.sh

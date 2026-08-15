@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: Octavarium
+message: >-
+  If you use this software in published work, please cite the doctoral thesis
+  it came out of.
+type: software
+abstract: >-
+  Hexahedral mesh generator based on an adaptive forest of octrees. Builds a
+  mesh around a geometry given as a surface triangulation without fitting the
+  mesh to it, enforces 2:1 balance across faces and tree boundaries, and writes
+  mortar connectivity for the resulting non-conforming interfaces in the HOPR
+  HDF5 layout.
+authors:
+  - family-names: Kessasra
+    given-names: Hatem
+    orcid: 'https://orcid.org/0009-0004-0955-8171'
+    affiliation: Universidad Politécnica de Madrid
+license: MIT
+keywords:
+  - mesh generation
+  - adaptive mesh refinement
+  - octree
+  - immersed boundary
+  - non-conforming mesh
+  - computational fluid dynamics
+preferred-citation:
+  type: thesis
+  thesis-type: PhD thesis
+  title: Mesh Adaptations and Non-Conforming Meshes For High Order Methods
+  authors:
+    - family-names: Kessasra
+      given-names: Hatem
+      orcid: 'https://orcid.org/0009-0004-0955-8171'
+  institution:
+    name: Universidad Politécnica de Madrid
+  year: 2025
+  doi: 10.20868/UPM.thesis.91913
+  url: 'https://oa.upm.es/91913/'

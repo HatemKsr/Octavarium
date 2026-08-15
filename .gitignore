@@ -1,0 +1,32 @@
+# Build artifacts
+*.o
+*.mod
+*.a
+*.dSYM/
+
+# Audit tools: ignore everything built in tools/ (binaries, and any
+# macOS "name 2" duplicate), keep only the C sources and the makefile.
+tools/*
+!tools/*.c
+!tools/makefile
+!tools/*.md
+
+# Driver executable and its outputs
+app/octavarium
+app/*.h5
+app/*.vtk
+app/*.tec
+app/*.zip
+app/*.log
+app/*.oct
+app/resume_file.dat
+app/case_*.log
+app/s.tmp
+app/meshes/
+
+# OS cruft
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/

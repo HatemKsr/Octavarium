@@ -1,0 +1,25 @@
+Octavarium, authors and origin
+==============================
+
+Octavarium began as an STL-embedding prototype: reading a surface
+triangulation (via clipRepetitions) and generating a single octree cube with
+the geometry embedded. It was written by:
+
+    Marta Cordero-Gracia   (Numath, Universidad Politécnica de Madrid)
+    Mariola Gómez          (Numath, Universidad Politécnica de Madrid)
+
+From that starting point, all subsequent design and implementation is by:
+
+    Hatem Kessasra
+
+carried out in 2022 and 2023 as doctoral work on mesh adaptation, then taken
+further in 2026. It covers:
+
+    the octree and forest construction
+    the 2:1 balance enforcement, tree boundaries included
+    the mortar (master/slave) connectivity for non-conforming interfaces
+    the HOPR-compatible HDF5 output and the VTK writer
+    the refinement criteria: intersection, curvature, STL upsampling
+    the checkpoint format
+    the deterministic OpenMP paths
+    the mesh audit tools
