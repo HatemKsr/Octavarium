@@ -32,9 +32,9 @@ program main
 
     implicit none
 
-    ! Element ordering: .false. = creation order.true. = Morton z-curve.
+    ! Element ordering: .false. = creation order, .true. = Morton z-curve.
     ! The mesh is the same either way; only the numbering changes.
-    logical, parameter :: use_morton_ordering = .false.
+    logical, parameter :: use_morton_ordering = .true.
 
     ! Section rule, same width as the startup banner.
     character(*), parameter :: RULE = &
